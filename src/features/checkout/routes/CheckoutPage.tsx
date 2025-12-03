@@ -109,12 +109,12 @@ export function CheckoutPage() {
                             <select
                                 value={meatDoneness}
                                 onChange={(e) => setMeatDoneness(e.target.value)}
-                                className="w-full p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-transparent"
+                                className="w-full p-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-transparent dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100"
                             >
-                                <option value="mal_passada">Mal passada</option>
-                                <option value="ao_ponto">Ao ponto</option>
-                                <option value="bem_passada">Bem passada</option>
-                                <option value="boi_morreu">Boi morreu atoa</option>
+                                <option value="mal_passada" className="dark:bg-zinc-900">Mal passada</option>
+                                <option value="ao_ponto" className="dark:bg-zinc-900">Ao ponto</option>
+                                <option value="bem_passada" className="dark:bg-zinc-900">Bem passada</option>
+                                <option value="boi_morreu" className="dark:bg-zinc-900">Boi morreu atoa</option>
                             </select>
                         </div>
                     )}
@@ -124,7 +124,7 @@ export function CheckoutPage() {
                         disabled={!name || !tableNumber}
                         className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-4"
                     >
-                        Gerar Pedido (PDF)
+                        Enviar Pedido
                     </button>
                 </div>
             </div>

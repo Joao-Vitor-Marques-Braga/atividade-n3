@@ -47,24 +47,8 @@ export async function generateOrderPDF({
         color: yellowColor,
     });
 
-    // Logo / Brand Name
-    page.drawText("Dough Master", {
-        x: 50,
-        y: height - 60,
-        size: 20,
-        font: fontBold,
-        color: blackColor,
-    });
-    page.drawText("your favorite slice", {
-        x: 50,
-        y: height - 75,
-        size: 10,
-        font: font,
-        color: grayColor,
-    });
-
     // "Invoice" Title
-    page.drawText("Invoice", {
+    page.drawText("PEDIDO", {
         x: 50,
         y: height - 130,
         size: 40,
@@ -76,7 +60,7 @@ export async function generateOrderPDF({
     const invoiceDetailsY = height - 180;
 
     // Left Column: Invoice To
-    page.drawText("INVOICE TO:", {
+    page.drawText("ENVIAR PARA:", {
         x: 50,
         y: invoiceDetailsY,
         size: 10,
@@ -109,21 +93,8 @@ export async function generateOrderPDF({
 
     // Right Column: Invoice Info
     const rightColX = 350;
-    page.drawText("INVOICE NO:", {
-        x: rightColX,
-        y: invoiceDetailsY,
-        size: 10,
-        font: fontBold,
-    });
-    page.drawText("12345", {
-        x: rightColX + 80,
-        y: invoiceDetailsY,
-        size: 10,
-        font: font,
-        color: grayColor,
-    });
 
-    page.drawText("DATE:", {
+    page.drawText("DATA:", {
         x: rightColX,
         y: invoiceDetailsY - 15,
         size: 10,
@@ -156,28 +127,28 @@ export async function generateOrderPDF({
 
     // Table Headers
     const headerY = tableStartY - 8;
-    page.drawText("Qty", {
+    page.drawText("QTD", {
         x: col1X + 10,
         y: headerY,
         size: 10,
         font: fontBold,
         color: rgb(1, 1, 1),
     });
-    page.drawText("Description", {
+    page.drawText("DESCRICAO", {
         x: col2X,
         y: headerY,
         size: 10,
         font: fontBold,
         color: rgb(1, 1, 1),
     });
-    page.drawText("Price", {
+    page.drawText("PREÇO", {
         x: col3X,
         y: headerY,
         size: 10,
         font: fontBold,
         color: rgb(1, 1, 1),
     });
-    page.drawText("Total", {
+    page.drawText("TOTAL", {
         x: col4X,
         y: headerY,
         size: 10,
@@ -283,22 +254,6 @@ export async function generateOrderPDF({
         size: 12,
         font: fontBold,
         color: blackColor,
-    });
-
-    // Bottom Footer
-    page.drawRectangle({
-        x: 50,
-        y: 50,
-        width: width - 100,
-        height: 30,
-        color: blackColor,
-    });
-    page.drawText("THANK YOU FOR YOUR BUSINESS", {
-        x: width / 2 - 100,
-        y: 60,
-        size: 12,
-        font: fontBold,
-        color: rgb(1, 1, 1),
     });
 
     // Save PDF
